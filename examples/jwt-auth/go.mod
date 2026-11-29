@@ -1,12 +1,12 @@
 module github.com/andyle182810/gframework/examples/jwt-auth
 
-go 1.26.10
+go 1.26.11
 
 replace github.com/andyle182810/gframework => ../..
 
 require (
 	github.com/andyle182810/gframework v0.0.0-00010101000000-000000000000
-	github.com/labstack/echo/v5 v5.2.1
+	github.com/labstack/echo/v5 v5.4.7
 	github.com/rs/zerolog v1.35.1
 )
 
