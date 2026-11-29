@@ -5,6 +5,3 @@ coverage.out
 **/CLAUDE.md
 !/CLAUDE.md
 .claude/
-
-# Release notes examples
-RELEASES.md
