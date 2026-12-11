@@ -1,6 +1,6 @@
 module github.com/andyle182810/gframework/examples/messaging-worker
 
-go 1.26.12
+go 1.27.5
 
 replace github.com/andyle182810/gframework => ../..
 

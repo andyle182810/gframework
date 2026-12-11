@@ -1,6 +1,6 @@
 module github.com/andyle182810/gframework/examples/jwt-auth
 
-go 1.26.12
+go 1.27.5
 
 replace github.com/andyle182810/gframework => ../..
 
