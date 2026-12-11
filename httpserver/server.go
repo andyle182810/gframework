@@ -65,6 +65,11 @@ type Config struct {
 	Transformer       *transformer.Transformer
 	DisableTransform  bool
 	LogRequestBody    bool
+	// GroupAutoRegister404Routes lets a group with middleware register catch-all
+	// routes for every method, so its middleware also runs on unknown paths and
+	// wrong methods (Echo v4 and v5.3+ default). Off by default: the router
+	// answers 404/405 without running group middleware.
+	GroupAutoRegister404Routes bool
 	// Messages translates the message codes this service's handlers raise. It
 	// is merged over i18n.BuiltinCatalog, so a service only carries its own
 	// domain messages.
@@ -85,7 +90,9 @@ type Server struct {
 }
 
 func New(cfg *Config) *Server {
-	e := echo.New()
+	e := echo.NewWithConfig(echo.Config{ //nolint:exhaustruct
+		NoGroupAutoRegister404Routes: !cfg.GroupAutoRegister404Routes,
+	})
 	e.Validator = validator.DefaultRestValidator()
 	e.HTTPErrorHandler = middleware.ErrorHandler(
 		echo.DefaultHTTPErrorHandler(false),
