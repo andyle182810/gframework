@@ -61,7 +61,7 @@ func TestNew_AppliesMaxResponseSizeOption(t *testing.T) {
 			data[idx] = 'a'
 		}
 
-		_ = json.NewEncoder(responseWriter).Encode(map[string]string{"data": string(data)})
+		assert.NoError(t, json.NewEncoder(responseWriter).Encode(map[string]string{"data": string(data)}))
 	}))
 	defer server.Close()
 
@@ -144,7 +144,7 @@ func TestClient_Get(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, http.MethodGet, r.Method)
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]string{"message": "success"})
+		assert.NoError(t, json.NewEncoder(w).Encode(map[string]string{"message": "success"}))
 	}))
 	defer server.Close()
 
@@ -170,7 +170,7 @@ func TestClient_Post(t *testing.T) {
 		assert.Equal(t, "test", body[nameField])
 
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]int{"id": 1})
+		assert.NoError(t, json.NewEncoder(w).Encode(map[string]int{"id": 1}))
 	}))
 	defer server.Close()
 
@@ -190,7 +190,7 @@ func TestClient_Put(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, http.MethodPut, r.Method)
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]string{"status": "updated"})
+		assert.NoError(t, json.NewEncoder(w).Encode(map[string]string{"status": "updated"}))
 	}))
 	defer server.Close()
 
@@ -210,7 +210,7 @@ func TestClient_Patch(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, http.MethodPatch, r.Method)
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]string{"status": "patched"})
+		assert.NoError(t, json.NewEncoder(w).Encode(map[string]string{"status": "patched"}))
 	}))
 	defer server.Close()
 
@@ -230,7 +230,7 @@ func TestClient_Delete(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, http.MethodDelete, r.Method)
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]bool{"deleted": true})
+		assert.NoError(t, json.NewEncoder(w).Encode(map[string]bool{"deleted": true}))
 	}))
 	defer server.Close()
 
@@ -249,7 +249,7 @@ func TestClient_Do(t *testing.T) {
 
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]string{"method": r.Method})
+		assert.NoError(t, json.NewEncoder(w).Encode(map[string]string{"method": r.Method}))
 	}))
 	defer server.Close()
 
@@ -447,10 +447,10 @@ func TestClient_ParsesJSONErrorResponseWithMessageAndInternal(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusServiceUnavailable)
-		_ = json.NewEncoder(w).Encode(httpclient.ErrorResponse{
+		assert.NoError(t, json.NewEncoder(w).Encode(httpclient.ErrorResponse{
 			Message:  "Service Unavailable",
 			Internal: "database connection failed",
-		})
+		}))
 	}))
 	defer server.Close()
 
@@ -490,10 +490,10 @@ func TestClient_Handles404Error(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusNotFound)
-		_ = json.NewEncoder(w).Encode(httpclient.ErrorResponse{
+		assert.NoError(t, json.NewEncoder(w).Encode(httpclient.ErrorResponse{
 			Message:  "Not Found",
 			Internal: "",
-		})
+		}))
 	}))
 	defer server.Close()
 

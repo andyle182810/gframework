@@ -22,7 +22,7 @@ func TestGetJSON_ReturnsTypedResponse(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, http.MethodGet, r.Method)
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(testUser{ID: 1, Name: "John"})
+		assert.NoError(t, json.NewEncoder(w).Encode(testUser{ID: 1, Name: "John"}))
 	}))
 	defer server.Close()
 
@@ -46,7 +46,7 @@ func TestPostJSON_SendsBodyAndReturnsTypedResponse(t *testing.T) {
 		_ = json.NewDecoder(r.Body).Decode(&input)
 
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(testUser{ID: 1, Name: input.Name})
+		assert.NoError(t, json.NewEncoder(w).Encode(testUser{ID: 1, Name: input.Name}))
 	}))
 	defer server.Close()
 
@@ -65,7 +65,7 @@ func TestPutJSON_SendsBodyAndReturnsTypedResponse(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, http.MethodPut, r.Method)
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(testUser{ID: 1, Name: "Updated"})
+		assert.NoError(t, json.NewEncoder(w).Encode(testUser{ID: 1, Name: "Updated"}))
 	}))
 	defer server.Close()
 
@@ -83,7 +83,7 @@ func TestPatchJSON_SendsBodyAndReturnsTypedResponse(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, http.MethodPatch, r.Method)
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(testUser{ID: 1, Name: "Patched"})
+		assert.NoError(t, json.NewEncoder(w).Encode(testUser{ID: 1, Name: "Patched"}))
 	}))
 	defer server.Close()
 
@@ -101,7 +101,7 @@ func TestDeleteJSON_ReturnsTypedResponse(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, http.MethodDelete, r.Method)
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]bool{"deleted": true})
+		assert.NoError(t, json.NewEncoder(w).Encode(map[string]bool{"deleted": true}))
 	}))
 	defer server.Close()
 
@@ -118,7 +118,7 @@ func TestDoJSON_SupportsCustomMethod(t *testing.T) {
 
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]string{"method": r.Method})
+		assert.NoError(t, json.NewEncoder(w).Encode(map[string]string{"method": r.Method}))
 	}))
 	defer server.Close()
 
@@ -138,7 +138,7 @@ func TestGetJSON_SupportsRequestOptions(t *testing.T) {
 		assert.Equal(t, "1", r.URL.Query().Get("page"))
 
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(testUser{ID: 1, Name: "John"})
+		assert.NoError(t, json.NewEncoder(w).Encode(testUser{ID: 1, Name: "John"}))
 	}))
 	defer server.Close()
 
@@ -160,10 +160,10 @@ func TestGetJSON_ReturnsServiceErrorOnFailure(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(responseWriter http.ResponseWriter, _ *http.Request) {
 		responseWriter.Header().Set("Content-Type", "application/json")
 		responseWriter.WriteHeader(http.StatusNotFound)
-		_ = json.NewEncoder(responseWriter).Encode(httpclient.ErrorResponse{
+		assert.NoError(t, json.NewEncoder(responseWriter).Encode(httpclient.ErrorResponse{
 			Message:  "User not found",
 			Internal: "no rows in result set",
-		})
+		}))
 	}))
 	defer server.Close()
 
